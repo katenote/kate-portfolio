@@ -10,7 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Check stored theme or system preference
   const savedTheme = localStorage.getItem('theme');
-  const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
   if (savedTheme === 'light') {
     body.classList.remove('dark-theme');
@@ -18,7 +17,8 @@ document.addEventListener('DOMContentLoaded', () => {
   } else if (savedTheme === 'dark') {
     body.classList.remove('light-theme');
     body.classList.add('dark-theme');
-  } else if (!systemPrefersDark) {
+  } else {
+    // 기본은 밝은 파스텔 화면
     body.classList.remove('dark-theme');
     body.classList.add('light-theme');
   }
